@@ -124,7 +124,7 @@ const faqs=[
 document.querySelector('#faq-list').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}<span aria-hidden="true">+</span></summary><p>${a}</p></details>`).join('');
 // Group alternate views of the same participant together.
 const resultGroups=[{photos:[1,12],label:'−7,2 кг · −29 см · 4 месяца'},{photos:[2,3],label:'−20 кг · −75 см'},{photos:[4,5,6],label:'−13 кг · −57 см · 3 месяца'},{photos:[7],label:'−8,65 кг · −47 см · 4 месяца'},{photos:[8,11],label:'−26,25 кг · −73 см'},{photos:[9],label:'−9 кг · −21 см'},{photos:[10],label:'Итого −30 кг за полгода'}];
-const resultEntries=Array.from({length:12},(_,i)=>({src:`result-${i+1}.jpg`,alt:`Результат участницы программы, оригинальное изображение ${i+1}`}));
+const resultEntries=[{"src":"result-1.jpg","alt":"Результат участницы программы, оригинальное изображение 1","width":853,"height":1280},{"src":"result-2.jpg","alt":"Результат участницы программы, оригинальное изображение 2","width":853,"height":1280},{"src":"result-3.jpg","alt":"Результат участницы программы, оригинальное изображение 3","width":853,"height":1280},{"src":"result-4.jpg","alt":"Результат участницы программы, оригинальное изображение 4","width":853,"height":1280},{"src":"result-5.jpg","alt":"Результат участницы программы, оригинальное изображение 5","width":853,"height":1280},{"src":"result-6.jpg","alt":"Результат участницы программы, оригинальное изображение 6","width":853,"height":1280},{"src":"result-7.jpg","alt":"Результат участницы программы, оригинальное изображение 7","width":853,"height":1280},{"src":"result-8.jpg","alt":"Результат участницы программы, оригинальное изображение 8","width":853,"height":1280},{"src":"result-9.jpg","alt":"Результат участницы программы, оригинальное изображение 9","width":850,"height":1280},{"src":"result-10.jpg","alt":"Результат участницы программы, оригинальное изображение 10","width":853,"height":1280},{"src":"result-11.jpg","alt":"Результат участницы программы, оригинальное изображение 11","width":853,"height":1280},{"src":"result-12.jpg","alt":"Результат участницы программы, оригинальное изображение 12","width":853,"height":1280}];
 const reviewEntries=Array.from({length:20},(_,i)=>({src:`review-${i+1}.jpg`,alt:`Отзыв участницы, оригинал ${i+1}`}));
 const resultCropBoxes={1:[39,83,775,799],12:[39,83,775,799],2:[143,143,568,788],3:[47,89,760,767],4:[160,27,526,839],5:[59,55,736,815],6:[67,71,720,772],8:[48,39,757,757],11:[47,56,759,802]};
 const resultStoryNotes={
@@ -135,7 +135,7 @@ const resultStoryNotes={
 };
 function resultPhoto(src,alt){const number=Number(src.match(/result-(\d+)/)?.[1]);const box=resultCropBoxes[number];return box?`<svg class="cropped-result-photo" viewBox="${box.join(' ')}" role="img" aria-label="${alt}"><image href="${src}" width="853" height="1280"/></svg>`:`<img src="${src}" alt="${alt}" loading="lazy">`;}
 function storyCaption(entry){const number=Number(entry.src.match(/result-(\d+)/)?.[1]);return `<strong>${entry.alt}</strong>${resultStoryNotes[number]?`<span class="result-story-note">${resultStoryNotes[number]}</span>`:''}`;}
-function fillGallery(id,entries){document.getElementById(id).innerHTML=entries.map((e,i)=>`<button type="button" data-gallery="${id}" data-index="${i}" aria-label="Увеличить: ${e.alt}">${e.images?`<span class="result-photo-set">${e.images.map((src,j)=>e.images.length>1?resultPhoto(src,`${e.alt}, ракурс ${j+1}`):`<img src="${src}" alt="${e.alt}" loading="lazy">`).join('')}</span><span class="result-set-caption">${e.images.length>1?storyCaption(e):e.alt}<small>${e.images.length>1?`${e.images.length} фото · открыть вместе`:'Открыть фото'}</small></span>`:`<img src="${e.src}" alt="${e.alt}" loading="lazy">`}</button>`).join('');}
+function fillGallery(id,entries){document.getElementById(id).innerHTML=entries.map((e,i)=>`<button type="button" data-gallery="${id}" data-index="${i}" aria-label="Увеличить: ${e.alt}">${e.images?`<span class="result-photo-set">${e.images.map((src,j)=>e.images.length>1?resultPhoto(src,`${e.alt}, ракурс ${j+1}`):`<img src="${src}" alt="${e.alt}" loading="lazy">`).join('')}</span><span class="result-set-caption">${e.images.length>1?storyCaption(e):e.alt}<small>${e.images.length>1?`${e.images.length} фото · открыть вместе`:'Открыть фото'}</small></span>`:`<img src="${e.src}" alt="${e.alt}" ${e.width?`width="${e.width}" height="${e.height}"`:""} loading="lazy">`}</button>`).join('');}
 fillGallery('results-track',resultEntries);fillGallery('reviews-track',reviewEntries);
 document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.scroll);t.scrollBy({left:Number(b.dataset.dir)*t.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));
 const lightbox=document.getElementById('lightbox');let activeEntries=[],activeIndex=0;
@@ -269,3 +269,41 @@ navigation.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener(
 
 mobileComparison.insertAdjacentHTML('beforeend','<section class="mobile-tariff-section comparison-price-section"><div class="mobile-tariff-header mobile-tariff-section-title"><h3>Стоимость программы до 15 декабря</h3></div><div class="mobile-tariff-body"><div class="mobile-tariff-row"><div class="mobile-tariff-label">Стоимость</div>'+prices.map(p=>'<div class="mobile-tariff-value">'+comparisonPayment(p)+'<button type="button" class="button comparison-choose" data-comparison-format="'+p.id+'" aria-label="Выбрать тариф '+p.name+'">Выбрать</button></div>').join('')+'</div></div></section>');
 document.querySelectorAll('[data-comparison-format]').forEach(button=>button.addEventListener('click',()=>{const format=document.querySelector('#format');if(format){const option=[...format.options].find(o=>o.value===button.dataset.comparisonFormat);if(option)format.value=option.value;}joinDialog.showModal();}));
+
+const includedDialog=document.querySelector('#included-dialog');
+document.querySelector('[data-open-included]').addEventListener('click',()=>includedDialog.showModal());
+includedDialog.addEventListener('click',event=>{if(event.target===includedDialog){const r=includedDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)includedDialog.close();}});
+
+// The format comparison expands and collapses as one group.
+const formatDetails = [...document.querySelectorAll('.offer-full-details')];
+formatDetails.forEach(details => details.querySelector(':scope > summary').addEventListener('click', event => {
+  event.preventDefault();
+  const shouldOpen = !details.open;
+  formatDetails.forEach(item => { item.open = shouldOpen; });
+}));
+
+const comparisonMore = document.querySelector('#comparison-more');
+comparisonMore.addEventListener('click', () => {
+ const section = document.querySelector('#prices');
+ const expanded = section.classList.toggle('comparison-collapsed') === false;
+ comparisonMore.setAttribute('aria-expanded', String(expanded));
+ comparisonMore.innerHTML = (expanded ? 'Свернуть подробности' : 'Посмотреть подробнее') + '<span aria-hidden="true">' + (expanded ? '−' : '+') + '</span>';
+ if (!expanded) {
+  section.scrollIntoView({behavior: 'instant', block: 'start'});
+ }
+});
+
+const comparisonAnalysisNote = document.querySelector('#prices .tariff-analysis-note');
+if (comparisonAnalysisNote) document.querySelector('.comparison-more-action').after(comparisonAnalysisNote);
+
+formatDetails.forEach(details => {
+ const closeButton = document.createElement('button');
+ closeButton.type = 'button';
+ closeButton.className = 'offer-collapse button';
+ closeButton.textContent = 'Свернуть подробности';
+ closeButton.addEventListener('click', () => {
+  formatDetails.forEach(item => { item.open = false; });
+  document.querySelector('#participation').scrollIntoView({behavior:'instant', block:'start'});
+ });
+ details.querySelector('.offer-details-body').append(closeButton);
+});
