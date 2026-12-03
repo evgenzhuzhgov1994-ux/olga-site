@@ -1698,3 +1698,5 @@ body > .back-to-top { position: fixed; inset: auto 20px max(20px, env(safe-area-
 #approach {padding-bottom:40px;}
 #approach + .work-section {padding-top:40px;}
 @media(max-width:760px) {#approach {padding-bottom:28px;} #approach + .work-section {padding-top:28px;}}
+
+.work-section {background:#d3c9df;color:#172d22;}
