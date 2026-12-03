@@ -1693,3 +1693,8 @@ body > .back-to-top { position: fixed; inset: auto 20px max(20px, env(safe-area-
 .hero .hero-program-summary p {color:#263b2e;}
 
 .hero .hero-introduction .hero-question {font-weight:700;}
+
+/* Tighten the transition from the method explanation to areas of work. */
+#approach {padding-bottom:40px;}
+#approach + .work-section {padding-top:40px;}
+@media(max-width:760px) {#approach {padding-bottom:28px;} #approach + .work-section {padding-top:28px;}}
